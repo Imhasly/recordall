@@ -1,0 +1,9 @@
+# Your own calls: audio, transcripts and summaries. Never shared.
+/Recordings/
+*.m4a
+*.wav
+*.log
+
+__pycache__/
+*.pyc
+.pytest_cache/
