@@ -76,7 +76,13 @@ installed Python, not VoiceTo's:
   take the shared look (`ui.py`) from there. The suite's installer arranges this: it puts the
   launcher in `Productivity Tools` and fetches RecordAll beside it. A plain `git clone` of
   productivity-tools gives a folder named `productivity-tools` instead, which RecordAll does
-  not find: give the clone the name `Productivity Tools`, or rename the folder.
+  not find: give the clone the name `Productivity Tools`, or rename the folder. Run this in
+  the folder that holds the `RecordAll` folder:
+
+      git clone https://github.com/Imhasly/productivity-tools "Productivity Tools"
+
+  Without that folder RecordAll does not start, and started from its row or a shortcut (with
+  `pythonw`) it shows no message.
 - ffmpeg on the PATH is needed to save a recording as one `.m4a`. Without it the two WAV
   files, `me.wav` and `them.wav`, are kept in the meeting's folder instead. A transcript
   can be made from those WAV files without ffmpeg, but reading an `.m4a` for a transcript
