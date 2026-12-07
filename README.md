@@ -26,9 +26,9 @@ it, see https://github.com/Imhasly/productivity-tools (its `AGENTS.md` has the s
   to move it. It stays on top of other windows until minimised.
 - **Result:** each meeting gets a folder named for its date and time in
   `Documents\Productivity Tools\Meetings`, holding `Meeting <date time>.m4a` (left channel =
-  me, right = them, about 29 MB an hour). Explorer opens with the file selected. The
-  transcript and any summary go in the same folder, so everything about one meeting is
-  together.
+  me, right = them, about 29 MB an hour; this needs ffmpeg, see "How it works"). Explorer
+  opens with the file selected. The transcript and any summary go in the same folder, so
+  everything about one meeting is together.
 
 ## Transcript on request
 - **One click:** when a recording has been saved, a small **Transcript** card opens below
@@ -70,10 +70,19 @@ installed Python, not VoiceTo's:
 - Tests: `"..\VoiceTo\.venv\Scripts\python.exe" -m pytest tests`. The tests of `summary.py`
   are skipped there, because VoiceTo's environment has no ReportLab.
 - A desktop shortcut can carry a hotkey (shortcut Properties, "Shortcut key").
-- It needs two folders beside its own: `VoiceTo` (it runs on VoiceTo's Python environment
-  and uses its speech engine for transcripts) and `Productivity Tools` (for `ui.py`).
-  Transcripts also need ffmpeg on the PATH. `lib\` holds the `soundcard` library, which has
-  its own licence there (BSD 3-Clause). Everything else is under the MIT licence: see `LICENSE`.
+- It needs two folders beside its own, under exactly these names: `VoiceTo` (it runs on
+  VoiceTo's Python environment and uses its speech engine for transcripts) and
+  `Productivity Tools`, the launcher's folder, because `recorder.py` and `transcript_card.py`
+  take the shared look (`ui.py`) from there. The suite's installer arranges this: it puts the
+  launcher in `Productivity Tools` and fetches RecordAll beside it. A plain `git clone` of
+  productivity-tools gives a folder named `productivity-tools` instead, which RecordAll does
+  not find: give the clone the name `Productivity Tools`, or rename the folder.
+- ffmpeg on the PATH is needed to save a recording as one `.m4a`. Without it the two WAV
+  files, `me.wav` and `them.wav`, are kept in the meeting's folder instead. A transcript
+  can be made from those WAV files without ffmpeg, but reading an `.m4a` for a transcript
+  needs it.
+- `lib\` holds the `soundcard` library, which has its own licence there (BSD 3-Clause).
+  Everything else is under the MIT licence: see `LICENSE`.
 - Your meetings are in Documents, not in this folder, so they are never part of the
   repository; `recorder.log` here is ignored by git. On a PC where Documents is backed up to
   OneDrive, the recordings are backed up with it.
