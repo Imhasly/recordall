@@ -6,9 +6,26 @@ Nothing leaves the laptop and nothing is transcribed automatically.
 
 ![Recording, with the microphone being heard](preview.png) ![The transcript card](preview-transcript.png)
 
-RecordAll is part of the Productivity Tools suite and does not run on its own: it uses two
-of the other tools (see "How it works"). To install the suite, or have an AI agent install
-it, see https://github.com/Imhasly/productivity-tools (its `AGENTS.md` has the steps).
+## Install
+RecordAll is installed with the Productivity Tools suite. It does not run on its own: it uses
+two of the suite's other tools (see "How it works").
+
+**The quick way.** Paste this one line into PowerShell. It installs the whole suite:
+
+    irm https://raw.githubusercontent.com/Imhasly/productivity-tools/main/install.ps1 | iex
+
+It installs Git and Python 3.12 if they are missing, puts the suite in `Productivity Tools
+Suite` in your user folder, fetches the five tools, installs what they need and puts a
+**Productivity tools** icon on the desktop. RecordAll is one of the rows in the window that
+icon opens. Nearly all of the download is VoiceTo's two AI models, about 4.3 GB together,
+which make RecordAll's transcripts too. https://github.com/Imhasly/productivity-tools says
+more about them.
+
+**With an AI agent** (Claude Code or similar). Point it at
+https://github.com/Imhasly/productivity-tools and ask it to set the suite up. That
+repository's `AGENTS.md` gives it the steps, the checks and what to ask you first; the
+[`AGENTS.md`](AGENTS.md) here sends an agent there. It needs to be an agent that can run
+commands on your PC; a chat window alone cannot install anything.
 
 ## Use
 - **Tell the people on the call that you are recording.** The law on recording calls differs
